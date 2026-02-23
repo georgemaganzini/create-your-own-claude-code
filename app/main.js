@@ -89,7 +89,7 @@ async function main() {
         tools,
       });
 
-      tool_calls = choice.message.tool_calls
+      tool_calls = response.choices[0].message.tool_calls
 
       continue;
     }
