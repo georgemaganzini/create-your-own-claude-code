@@ -20,31 +20,37 @@ async function main() {
     baseURL: baseURL,
   });
 
-  const response = await client.chat.completions.create({
-    model: "anthropic/claude-haiku-4.5",
-    messages: [{ role: "user", content: prompt }],
-    tools: [
-      {
-        "type": "function",
-        "function": {
-          "name": "Read",
-          "description": "Read and return the contents of a file",
-          "parameters": {
-            "type": "object",
-            "properties": {
-              "file_path": {
-                "type": "string",
-                "description": "The path to the file to read"
-              }
-            },
-            "required": ["file_path"]
-          }
-        }
-      },
-    ]
-  });
+  const model = "anthropic/claude-haiku-4.5"
 
-  let messages = [{role: "user", content: prompt}]
+  const messages = [
+    {role: "user", content: prompt},
+  ];
+
+  const tools = [
+    {
+      "type": "function",
+      "function": {
+        "name": "Read",
+        "description": "Read and return the contents of a file",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "file_path": {
+              "type": "string",
+              "description": "The path to the file to read"
+            }
+          },
+          "required": ["file_path"]
+        }
+      }
+    },
+  ]
+
+  const response = await client.chat.completions.create({
+    model,
+    messages,
+    tools,
+  });
 
 
   if (!response.choices || response.choices.length === 0) {
