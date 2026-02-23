@@ -1,5 +1,5 @@
 import OpenAI from "openai";
-import { readFile } from 'fs/promises';
+import { readFileSync } from "fs";
 
 async function main() {
   const [, , flag, prompt] = process.argv;
@@ -50,7 +50,7 @@ async function main() {
 
   console.log(response)
 
-  let choices = response.choices
+  let choices = response.choices[0]
 
   console.log(choices)
 
