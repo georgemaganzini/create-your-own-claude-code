@@ -58,6 +58,7 @@ async function main() {
         if (tool.function.name == "Read") {
           let path = JSON.parse(tool.function.arguments)
           console.log(path)
+          console.log(path.file_path)
           const data = readFileSync(path, 'utf8');
           console.log(data);
         }
