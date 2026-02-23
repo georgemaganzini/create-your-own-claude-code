@@ -48,37 +48,55 @@ async function main() {
 
   let messages = []
 
-  // while (false) {
 
+  if (!response.choices || response.choices.length === 0) {
+    throw new Error("no choices in response");
+  }
+  let choice = response.choices[0]
+  if (choice) {
+    let tool_calls = choice.message.tool_calls
+    while (tool_calls) {
+      for (const tool of tool_calls) {
+        console.log("tool.function:", tool.function)
+        if (tool.function.name == "Read") {
+          let path = JSON.parse(tool.function.arguments)
+          const result = readFileSync(path.file_path, 'utf8');
+          console.log("file data:", result)
+          messages.push({
+            role: "tool",
+            tool_call_id: tool.id,
+            content: result,
+          })
 
-    if (!response.choices || response.choices.length === 0) {
-      throw new Error("no choices in response");
+          response = await client.chat.completions.create({
+            model: "anthropic/claude-haiku-4.5",
+            messages: [{ role: "user", content: messages }],
+            tools: [
+              {
+                "type": "function",
+                "function": {
+                  "name": "Read",
+                  "description": "Read and return the contents of a file",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "file_path": {
+                        "type": "string",
+                        "description": "The path to the file to read"
+                      }
+                    },
+                    "required": ["file_path"]
+                  }
+                }
+              },
+            ]
+          });
+        }
+      };
+
+      continue;
     }
-    let choice = response.choices[0]
-    if (choice) {
-      let tool_calls = choice.message.tool_calls
-      while (tool_calls) {
-        tool_calls.forEach(tool => {
-          console.log("tool.function:", tool.function)
-          if (tool.function.name == "Read") {
-            let path = JSON.parse(tool.function.arguments)
-            const result = readFileSync(path.file_path, 'utf8');
-            console.log("file data:", result)
-            messages.push({
-              role: "tool",
-              tool_call_id: tool.id,
-              content: result,
-            })
-
-            prompt = messages
-          }
-        });
-
-
-        continue;
-      }
-    }
-  // }
+  }
 
   console.log("test output, 'content'")
   console.log(response.choices[0].message.content);
