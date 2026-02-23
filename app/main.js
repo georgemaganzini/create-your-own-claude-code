@@ -59,7 +59,7 @@ async function main() {
           if (tool.function.name == "Read") {
             let path = JSON.parse(tool.function.arguments)
             const data = readFileSync(path.file_path, 'utf8');
-            console.log(data)
+            console.log("file data:", data)
           }
         });
       }
@@ -67,6 +67,7 @@ async function main() {
   // }
 
   // TODO: Uncomment the lines below to pass the first stage
+  console.log("test output, 'content'")
   console.log(response.choices[0].message.content);
 }
 
