@@ -54,11 +54,7 @@ async function main() {
 
   console.log(choices)
 
-  let messageContent = choices.message.content
-
   if (choices) {
-    console.log(choices.message.content)
-
     if (response.choices.message.tool_calls) {
       array.forEach(tool => {
         if (tool.function.name == "Read") {
