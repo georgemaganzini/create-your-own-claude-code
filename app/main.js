@@ -20,6 +20,8 @@ async function main() {
     baseURL: baseURL,
   });
 
+  console.log("prompt:", prompt)
+
   const response = await client.chat.completions.create({
     model: "anthropic/claude-haiku-4.5",
     messages: [{ role: "user", content: prompt }],
@@ -55,16 +57,23 @@ async function main() {
     let choice = response.choices[0]
     if (choice) {
       let tool_calls = choice.message.tool_calls
-      if (tool_calls) {
+      while (tool_calls) {
         tool_calls.forEach(tool => {
           console.log("tool.function:", tool.function)
           if (tool.function.name == "Read") {
             let path = JSON.parse(tool.function.arguments)
             const result = readFileSync(path.file_path, 'utf8');
             console.log("file data:", result)
-            messages.push(result)
+            messages.push({
+              role: "tool",
+              tool_call_id: tool.id,
+              content: result,
+            })
           }
         });
+
+
+        continue;
       }
     }
   // }
