@@ -56,7 +56,7 @@ async function main() {
       tool_calls.forEach(tool => {
         console.log("tool:", tool)
         if (tool.function.name == "Read") {
-          let path = tool.arguments
+          let path = JSON.parse(tool.arguments)
           console.log(path)
           const data = readFileSync(path, 'utf8');
           console.log(data);
