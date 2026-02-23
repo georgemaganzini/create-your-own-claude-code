@@ -53,7 +53,7 @@ async function main() {
     let choices = response.choices[0]
     if (choices) {
       let tool_calls = choices.message.tool_calls
-      console.log("messages:", choices.messages)
+      console.log("message:", choices.message)
       if (tool_calls) {
         tool_calls.forEach(tool => {
           if (tool.function.name == "Read") {
