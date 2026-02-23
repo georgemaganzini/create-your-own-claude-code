@@ -53,7 +53,7 @@ async function main() {
   console.log(choices)
 
   if (choices) {
-    if (response.choices.message.tool_calls) {
+    if (choices.message.tool_calls) {
       array.forEach(tool => {
         if (tool.function.name == "Read") {
           let path = tool.arguments.stringify()
