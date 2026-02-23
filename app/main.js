@@ -64,6 +64,23 @@ async function main() {
           }
         }
       }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "Bash",
+        "description": "Execute a shell command",
+        "parameters": {
+          "type": "object",
+          "required": ["command"],
+          "properties": {
+            "command": {
+              "type": "string",
+              "description": "The command to execute"
+            }
+          }
+        }
+      }
     }
   ]
   
@@ -101,6 +118,7 @@ async function main() {
             content: result,
           })
         }
+
         if (tool.function.name == "Write") {
           let args = JSON.parse(tool.function.arguments)
           let writePath = args.file_path
@@ -113,6 +131,22 @@ async function main() {
             content: 'File written successfully',
           })
         }
+
+        if (tool.function.name == "Bash") {
+          let args = JSON.parse(tool.function.arguments)
+          let command = args.command.description
+
+          let output = child_process.exec(command)
+
+          // todo: get stdout and sterr from above
+
+          messages.push({
+            role: "tool",
+            tool_call_id: tool.id,
+            content: output,
+          })
+        }
+
       };
       
       response = await client.chat.completions.create({
