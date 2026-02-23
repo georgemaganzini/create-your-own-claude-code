@@ -53,8 +53,9 @@ async function main() {
   console.log(choices)
 
   if (choices) {
-    if (choices.message.tool_calls) {
-      array.forEach(tool => {
+    let tool_calls = choices.message.tool_calls
+    if (tool_calls) {
+      tool_calls.forEach(tool => {
         if (tool.function.name == "Read") {
           let path = tool.arguments.stringify()
           const data = readFile(path, 'utf8');
