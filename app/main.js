@@ -44,7 +44,7 @@ async function main() {
     ]
   });
 
-  let messages = [prompt]
+  let messages = [{role: "user", content: prompt}]
 
 
   if (!response.choices || response.choices.length === 0) {
