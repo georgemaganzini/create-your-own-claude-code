@@ -1,5 +1,6 @@
 import OpenAI from "openai";
 import { writeFileSync, readFileSync } from "fs";
+import { spawnSync } from "child_process";
 
 async function main() {
   const [, , flag, prompt] = process.argv;
@@ -134,16 +135,20 @@ async function main() {
 
         if (tool.function.name == "Bash") {
           let args = JSON.parse(tool.function.arguments)
-          let command = args.command.description
+          let command = args.command
 
-          let output = child_process.exec(command)
-
-          // todo: get stdout and sterr from above
+          let output = spawnSync(command, {
+            shell: true,
+            encoding: "utf8",
+          })
 
           messages.push({
             role: "tool",
             tool_call_id: tool.id,
-            content: output,
+            content: JSON.stringify({
+              stdout: output.stdout ?? "",
+              stderr: output.stderr ?? "",
+            }),
           })
         }
 
