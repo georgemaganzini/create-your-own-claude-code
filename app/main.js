@@ -56,10 +56,19 @@ async function main() {
   if (!response.choices || response.choices.length === 0) {
     throw new Error("no choices in response");
   }
+
   let choice = response.choices[0]
   if (choice) {
     let tool_calls = choice.message.tool_calls
     while (tool_calls) {
+      messages.push(
+        {
+          role: "assistant",
+          content: choice.message.content,
+          tool_calls: tool_calls
+        }
+      )
+
       for (const tool of tool_calls) {
         console.log("tool.function:", tool.function)
         if (tool.function.name == "Read") {
