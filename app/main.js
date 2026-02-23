@@ -95,7 +95,6 @@ async function main() {
     }
   }
 
-  console.log("test output, 'content'")
   console.log(response.choices[0].message.content);
 }
 
