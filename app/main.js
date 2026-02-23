@@ -51,6 +51,8 @@ async function main() {
 
   let choice = response.choice
 
+  console.log(choice)
+
   let messageContent = choice.message.content
 
   if (choice) {
