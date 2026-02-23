@@ -54,13 +54,9 @@ async function main() {
     let tool_calls = choices.message.tool_calls
     if (tool_calls) {
       tool_calls.forEach(tool => {
-        console.log("tool:", tool)
         if (tool.function.name == "Read") {
           let path = JSON.parse(tool.function.arguments)
-          console.log(path)
-          console.log(path.file_path, typeof path.file_path)
           const data = readFileSync(path.file_path, 'utf8');
-          console.log(data);
         }
       });
     }
