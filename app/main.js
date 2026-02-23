@@ -1,31 +1,31 @@
 import OpenAI from "openai";
-import { readFileSync } from "fs";
+import { appendFile, readFileSync } from "fs";
 
 async function main() {
   const [, , flag, prompt] = process.argv;
   const apiKey = process.env.OPENROUTER_API_KEY;
   const baseURL =
-    process.env.OPENROUTER_BASE_URL ?? "https://openrouter.ai/api/v1";
-
-
+  process.env.OPENROUTER_BASE_URL ?? "https://openrouter.ai/api/v1";
+  
+  
   if (!apiKey) {
     throw new Error("OPENROUTER_API_KEY is not set");
   }
   if (flag !== "-p" || !prompt) {
     throw new Error("error: -p flag is required");
   }
-
+  
   const client = new OpenAI({
     apiKey: apiKey,
     baseURL: baseURL,
   });
-
+  
   const model = "anthropic/claude-haiku-4.5"
-
+  
   let messages = [
     {role: "user", content: prompt},
   ];
-
+  
   let tools = [
     {
       "type": "function",
@@ -44,19 +44,40 @@ async function main() {
         }
       }
     },
+    {
+      "type": "function",
+      "function": {
+        "name": "Write",
+        "description": "Write content to a file",
+        "parameters": {
+          "type": "object",
+          "required": ["file_path", "content"],
+          "properties": {
+            "file_path": {
+              "type": "string",
+              "description": "The path of the file to write to"
+            },
+            "content": {
+              "type": "string",
+              "description": "The content to write to the file"
+            }
+          }
+        }
+      }
+    }
   ]
-
+  
   let response = await client.chat.completions.create({
     model,
     messages,
     tools,
   });
-
-
+  
+  
   if (!response.choices || response.choices.length === 0) {
     throw new Error("no choices in response");
   }
-
+  
   let choice = response.choices[0]
   if (choice) {
     let tool_calls = choice.message.tool_calls
@@ -68,12 +89,21 @@ async function main() {
           tool_calls: tool_calls
         }
       )
-
+      
       for (const tool of tool_calls) {
-        // console.log("tool.function:", tool.function)
         if (tool.function.name == "Read") {
-          let path = JSON.parse(tool.function.arguments)
-          let result = readFileSync(path.file_path, 'utf8');
+          let readPath = JSON.parse(tool.function.arguments)
+          let result = readFileSync(readPath.file_path, 'utf8');
+          
+          messages.push({
+            role: "tool",
+            tool_call_id: tool.id,
+            content: result,
+          })
+        }
+        if (tool.function.name == "Write") {
+          let [writePath, writeContent] = JSON.parse(tool.function.arguments)
+          let result = appendFile(writePath, writeContent);
 
           messages.push({
             role: "tool",
@@ -82,19 +112,19 @@ async function main() {
           })
         }
       };
-
+      
       response = await client.chat.completions.create({
         model,
         messages,
         tools,
       });
-
+      
       tool_calls = response.choices[0].message.tool_calls
-
+      
       continue;
     }
   }
-
+  
   console.log(response.choices[0].message.content);
 }
 
