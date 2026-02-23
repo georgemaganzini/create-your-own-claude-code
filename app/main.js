@@ -48,8 +48,6 @@ async function main() {
     throw new Error("no choices in response");
   }
 
-  console.log(response)
-
   let choices = response.choices[0]
 
   console.log(choices)
