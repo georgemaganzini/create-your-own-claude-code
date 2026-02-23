@@ -105,12 +105,12 @@ async function main() {
           let args = JSON.parse(tool.function.arguments)
           let writePath = args.file_path
           let writeContent = args.content
-          let result = writeFileSync(writePath, writeContent);
+          writeFileSync(writePath, writeContent);
 
           messages.push({
             role: "tool",
             tool_call_id: tool.id,
-            content: result,
+            content: 'File written successfully',
           })
         }
       };
