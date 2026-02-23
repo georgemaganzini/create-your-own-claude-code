@@ -22,11 +22,11 @@ async function main() {
 
   const model = "anthropic/claude-haiku-4.5"
 
-  const messages = [
+  let messages = [
     {role: "user", content: prompt},
   ];
 
-  const tools = [
+  let tools = [
     {
       "type": "function",
       "function": {
@@ -46,7 +46,7 @@ async function main() {
     },
   ]
 
-  const response = await client.chat.completions.create({
+  let response = await client.chat.completions.create({
     model,
     messages,
     tools,
