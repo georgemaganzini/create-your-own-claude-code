@@ -102,7 +102,9 @@ async function main() {
           })
         }
         if (tool.function.name == "Write") {
-          let [writePath, writeContent] = JSON.parse(tool.function.arguments)
+          let args = JSON.parse(tool.function.arguments)
+          let writePath = args.file_path
+          let writeContent = args.content
           let result = appendFile(writePath, writeContent);
 
           messages.push({
