@@ -50,14 +50,14 @@ async function main() {
 
   console.log(response)
 
-  let choice = response.choice
+  let choices = response.choices
 
-  console.log(choice)
+  console.log(choices)
 
-  let messageContent = choice.message.content
+  let messageContent = choices.message.content
 
-  if (choice) {
-    console.log(choice.message.content)
+  if (choices) {
+    console.log(choices.message.content)
 
     if (response.choices.message.tool_calls) {
       array.forEach(tool => {
