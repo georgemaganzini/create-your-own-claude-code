@@ -57,6 +57,7 @@ async function main() {
         if (tool.function.name == "Read") {
           let path = JSON.parse(tool.function.arguments)
           const data = readFileSync(path.file_path, 'utf8');
+          console.log(data)
         }
       });
     }
