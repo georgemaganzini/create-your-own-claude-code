@@ -44,29 +44,31 @@ async function main() {
     ]
   });
 
+  let messages = []
+
   // while (false) {
 
 
     if (!response.choices || response.choices.length === 0) {
       throw new Error("no choices in response");
     }
-    let choices = response.choices[0]
-    if (choices) {
-      let tool_calls = choices.message.tool_calls
-      console.log("message:", choices.message)
+    let choice = response.choices[0]
+    if (choice) {
+      let tool_calls = choice.message.tool_calls
       if (tool_calls) {
         tool_calls.forEach(tool => {
+          console.log("tool.function:", tool.function)
           if (tool.function.name == "Read") {
             let path = JSON.parse(tool.function.arguments)
-            const data = readFileSync(path.file_path, 'utf8');
-            console.log("file data:", data)
+            const result = readFileSync(path.file_path, 'utf8');
+            console.log("file data:", result)
+            messages.push(result)
           }
         });
       }
     }
   // }
 
-  // TODO: Uncomment the lines below to pass the first stage
   console.log("test output, 'content'")
   console.log(response.choices[0].message.content);
 }
