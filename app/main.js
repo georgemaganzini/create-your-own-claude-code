@@ -1,11 +1,11 @@
 import OpenAI from "openai";
+import { readFile } from 'fs/promises';
 
 async function main() {
   const [, , flag, prompt] = process.argv;
   const apiKey = process.env.OPENROUTER_API_KEY;
   const baseURL =
     process.env.OPENROUTER_BASE_URL ?? "https://openrouter.ai/api/v1";
-  const fs = require('fs');
 
 
   if (!apiKey) {
@@ -60,7 +60,7 @@ async function main() {
       array.forEach(tool => {
         if (tool.function.name == "Read") {
           let path = tool.arguments.stringify()
-          const data = fs.readFileSync(path, 'utf8');
+          const data = readFile(path, 'utf8');
           console.log(data);
         }
       });
