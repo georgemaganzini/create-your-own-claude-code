@@ -20,8 +20,6 @@ async function main() {
     baseURL: baseURL,
   });
 
-  console.log("prompt:", prompt)
-
   const response = await client.chat.completions.create({
     model: "anthropic/claude-haiku-4.5",
     messages: [{ role: "user", content: prompt }],
@@ -46,7 +44,7 @@ async function main() {
     ]
   });
 
-  let messages = []
+  let messages = [prompt]
 
 
   if (!response.choices || response.choices.length === 0) {
