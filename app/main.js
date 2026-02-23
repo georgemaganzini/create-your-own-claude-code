@@ -70,24 +70,24 @@ async function main() {
       )
 
       for (const tool of tool_calls) {
-        console.log("tool.function:", tool.function)
+        // console.log("tool.function:", tool.function)
         if (tool.function.name == "Read") {
           let path = JSON.parse(tool.function.arguments)
-          const result = readFileSync(path.file_path, 'utf8');
-          console.log("file data:", result)
+          let result = readFileSync(path.file_path, 'utf8');
+
           messages.push({
             role: "tool",
             tool_call_id: tool.id,
             content: result,
           })
-
-          response = await client.chat.completions.create({
-            model,
-            messages,
-            tools,
-          });
         }
       };
+
+      response = await client.chat.completions.create({
+        model,
+        messages,
+        tools,
+      });
 
       continue;
     }
