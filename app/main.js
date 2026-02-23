@@ -89,6 +89,8 @@ async function main() {
         tools,
       });
 
+      tool_calls = choice.message.tool_calls
+
       continue;
     }
   }
