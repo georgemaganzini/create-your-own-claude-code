@@ -69,6 +69,8 @@ async function main() {
               tool_call_id: tool.id,
               content: result,
             })
+
+            prompt = messages
           }
         });
 
