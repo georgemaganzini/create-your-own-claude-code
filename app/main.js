@@ -50,8 +50,6 @@ async function main() {
 
   let choices = response.choices[0]
 
-  console.log(choices)
-
   if (choices) {
     let tool_calls = choices.message.tool_calls
     if (tool_calls) {
@@ -60,7 +58,7 @@ async function main() {
         if (tool.function.name == "Read") {
           let path = tool.arguments
           console.log(path)
-          const data = readFile(path, 'utf8');
+          const data = readFileSync(path, 'utf8');
           console.log(data);
         }
       });
