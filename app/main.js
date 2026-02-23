@@ -1,5 +1,5 @@
 import OpenAI from "openai";
-import { appendFile, readFileSync } from "fs";
+import { writeFileSync, readFileSync } from "fs";
 
 async function main() {
   const [, , flag, prompt] = process.argv;
@@ -105,7 +105,7 @@ async function main() {
           let args = JSON.parse(tool.function.arguments)
           let writePath = args.file_path
           let writeContent = args.content
-          let result = appendFile(writePath, writeContent);
+          let result = writeFileSync(writePath, writeContent);
 
           messages.push({
             role: "tool",
