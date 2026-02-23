@@ -44,27 +44,27 @@ async function main() {
     ]
   });
 
-  if (!response.choices || response.choices.length === 0) {
-    throw new Error("no choices in response");
-  }
+  // while (false) {
 
-  let choices = response.choices[0]
 
-  if (choices) {
-    let tool_calls = choices.message.tool_calls
-    if (tool_calls) {
-      tool_calls.forEach(tool => {
-        if (tool.function.name == "Read") {
-          let path = JSON.parse(tool.function.arguments)
-          const data = readFileSync(path.file_path, 'utf8');
-          console.log(data)
-        }
-      });
+    if (!response.choices || response.choices.length === 0) {
+      throw new Error("no choices in response");
     }
-  }
-
-  // You can use print statements as follows for debugging, they'll be visible when running tests.
-  console.error("Logs from your program will appear here!");
+    let choices = response.choices[0]
+    if (choices) {
+      let tool_calls = choices.message.tool_calls
+      console.log("messages:", choices.messages)
+      if (tool_calls) {
+        tool_calls.forEach(tool => {
+          if (tool.function.name == "Read") {
+            let path = JSON.parse(tool.function.arguments)
+            const data = readFileSync(path.file_path, 'utf8');
+            console.log(data)
+          }
+        });
+      }
+    }
+  // }
 
   // TODO: Uncomment the lines below to pass the first stage
   console.log(response.choices[0].message.content);
